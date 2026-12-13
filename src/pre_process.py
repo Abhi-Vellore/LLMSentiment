@@ -9,9 +9,13 @@ import json
 import random
 from config import DATA_PATH, PROCESSED_DATA_PATH
 
-# Predefine necessary downloads for nltk to prevent repetitive downloads
-nltk.download('punkt', quiet=True)
-nltk.download('stopwords', quiet=True)
+# Reuse installed resources without contacting the downloader on every import.
+for resource, package in [('tokenizers/punkt_tab/english/', 'punkt_tab'),
+                          ('corpora/stopwords', 'stopwords')]:
+    try:
+        nltk.data.find(resource)
+    except LookupError:
+        nltk.download(package, quiet=True, raise_on_error=True)
 
 # Define an emoticon dictionary
 emoticons = {
